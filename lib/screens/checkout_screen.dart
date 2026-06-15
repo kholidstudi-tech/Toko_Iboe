@@ -11,6 +11,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import '../providers/auth_provider.dart';
 import '../providers/cart_provider.dart';
+import '../providers/order_provider.dart';
 import 'midtrans_payment_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -27,16 +28,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   bool _isLoadingLocation = false;
   Timer? _paymentStatusTimer;
 
-  final List<String> _payments = [
-    'COD (Bayar di Tempat)',
-    'E-Wallet, QRIS, & Transfer Bank',
-  ];
+  late final List<String> _payments;
 
   @override
   void initState() {
     super.initState();
     final user = context.read<AuthProvider>().userModel;
     _addressCtrl.text = user?.address ?? '';
+
+    final offlineOnly = !context.read<AuthProvider>().isFirebaseAvailable;
+    _payments = offlineOnly
+        ? ['COD (Bayar di Tempat)']
+        : [
+            'COD (Bayar di Tempat)',
+            'E-Wallet, QRIS, & Transfer Bank',
+          ];
+    _paymentMethod = _payments.first;
   }
 
   @override
@@ -135,6 +142,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       // Simpan total harga di variabel sebelum keranjang dikosongkan
       final int amountToPay = cart.totalPrice.toInt();
       String orderId = 'ORD_${DateTime.now().millisecondsSinceEpoch}';
+
+      if (!auth.isFirebaseAvailable) {
+        context.read<OrderProvider>().addLocalOrder(
+              orderId: orderId,
+              userId: uid,
+              totalPrice: amountToPay,
+              paymentStatus: 'pending',
+            );
+        await cart.clearCart(uid);
+        if (!mounted) return;
+        _showSuccessDialog();
+        return;
+      }
 
       // (INFO) Jika menggunakan Backend XAMPP MySQL, pesanan akan dimasukkan ke database "orders"
       // pada saat Anda memanggil _getMidtransSnapData yang merujuk ke get_snap_token.php
@@ -413,11 +433,43 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Checkout')),
+      backgroundColor: const Color(0xFFF8F6F1),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF1F4D45), Color(0xFF3C7A6E)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(28),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.14),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: const Text('Checkout Cepat', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Konfirmasi alamat dan metode pembayaran sebelum pesanan dikirim.',
+                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800, height: 1.3),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
             // Delivery address
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -513,7 +565,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(24),
                 border: Border.all(color: Colors.grey.shade200),
               ),
               child: Column(

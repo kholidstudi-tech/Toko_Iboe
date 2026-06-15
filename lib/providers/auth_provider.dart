@@ -120,6 +120,15 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+      if (noFirebaseMode || !_isFirebaseAvailable) {
+        if (password.length < 6) {
+          _errorMessage = 'Password minimal 6 karakter.';
+          return false;
+        }
+        await _setMockUser(name: name, email: email, phone: phone);
+        return true;
+      }
+
       String targetHost = '10.0.2.2';
       if (kIsWeb) targetHost = 'localhost';
 
@@ -163,6 +172,20 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+      if (noFirebaseMode || !_isFirebaseAvailable) {
+        if (email.trim().isEmpty || password.trim().isEmpty) {
+          _errorMessage = 'Email dan password wajib diisi.';
+          return false;
+        }
+        final displayName = email.split('@').first.trim();
+        await _setMockUser(
+          name: displayName.isEmpty ? 'Demo User' : displayName,
+          email: email.trim(),
+          phone: '08123456789',
+        );
+        return true;
+      }
+
       String targetHost = '10.0.2.2';
       if (kIsWeb) targetHost = 'localhost';
 
@@ -361,6 +384,7 @@ class AuthProvider extends ChangeNotifier {
     }
     _userModel = null;
     _mockUser = null;
+    _localPhotoBytes = null;
     notifyListeners();
   }
 

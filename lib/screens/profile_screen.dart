@@ -152,10 +152,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ));
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9F4),
       appBar: AppBar(
-        title: const Text('Profile'),
-        backgroundColor: const Color(0xFF2D6A4F),
+        title: const Text('Profil Akun'),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -165,7 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               width: double.infinity,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF2D6A4F), Color(0xFF40916C)],
+                  colors: [Color(0xFF1F4D45), Color(0xFF3C7A6E)],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
@@ -186,9 +184,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               shape: BoxShape.circle,
-                              border: Border.all(color: const Color(0xFF2D6A4F)),
+                              border: Border.all(color: const Color(0xFF1F4D45)),
                             ),
-                            child: const Icon(Icons.camera_alt, size: 20, color: Color(0xFF2D6A4F)),
+                            child: const Icon(Icons.camera_alt, size: 20, color: Color(0xFF1F4D45)),
                           ),
                         ),
                       ),
@@ -233,10 +231,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const Text('Info Profil', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   Card(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    elevation: 2,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                      elevation: 0,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -256,7 +254,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     controller: _nameCtrl,
                     decoration: InputDecoration(
                       labelText: 'Nama lengkap',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -265,8 +263,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: ElevatedButton(
                       onPressed: _isLoading ? null : _saveName,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2D6A4F),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        backgroundColor: const Color(0xFF1F4D45),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                       ),
                       child: _isLoading
                           ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
@@ -278,12 +276,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 8),
                   
                   Card(
-                    elevation: 2,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                     child: Column(
                       children: [
                         ListTile(
-                          leading: const Icon(Icons.history, color: Color(0xFF2D6A4F)),
+                          leading: const Icon(Icons.history, color: Color(0xFF1F4D45)),
                           title: const Text('Riwayat Pesanan Saya'),
                           trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                           onTap: () {

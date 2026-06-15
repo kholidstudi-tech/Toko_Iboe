@@ -71,149 +71,144 @@ class _LoginScreenState extends State<LoginScreen> {
     final auth = context.watch<AuthProvider>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F9F4),
+      backgroundColor: const Color(0xFFF1F3EF),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 24),
-                // Header
-                Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF2D6A4F),
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: const Icon(Icons.storefront_rounded,
-                      color: Colors.white, size: 36),
-                ),
-                const SizedBox(height: 24),
-                const Text(
-                  'Selamat\nDatang Kembali 👋',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    height: 1.3,
-                    color: Color(0xFF1B1B1B),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Masuk ke akun Anda untuk mulai belanja',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey.shade600,
-                  ),
-                ),
-                const SizedBox(height: 40),
-
-                // Error
-                if (auth.errorMessage != null)
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 16),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.red.shade50,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.red.shade200),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.error_outline,
-                            color: Colors.red.shade600, size: 18),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            auth.errorMessage!,
-                            style: TextStyle(
-                                color: Colors.red.shade700, fontSize: 13),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                // Email field
-                _buildLabel('Email'),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _emailCtrl,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    hintText: 'nama@email.com',
-                    prefixIcon: Icon(Icons.email_outlined, color: Color(0xFF2D6A4F)),
-                  ),
-                  validator: (v) =>
-                      v!.isEmpty ? 'Email tidak boleh kosong' : null,
-                ),
-                const SizedBox(height: 20),
-
-                // Password field
-                _buildLabel('Password'),
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _passCtrl,
-                  obscureText: _obscure,
-                  decoration: InputDecoration(
-                    hintText: '••••••••',
-                    prefixIcon:
-                        const Icon(Icons.lock_outline, color: Color(0xFF2D6A4F)),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscure ? Icons.visibility_off : Icons.visibility,
-                        color: Colors.grey,
-                      ),
-                      onPressed: () => setState(() => _obscure = !_obscure),
-                    ),
-                  ),
-                  validator: (v) =>
-                      v!.isEmpty ? 'Password tidak boleh kosong' : null,
-                ),
-                const SizedBox(height: 32),
-
-                // Login button
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: auth.isLoading ? null : _login,
-                    child: auth.isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
-                          )
-                        : const Text('Masuk'),
-                  ),
-                ),
-                const SizedBox(height: 20),
-
-                // Register link
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 380),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Belum punya akun? ',
-                        style: TextStyle(color: Colors.grey.shade600)),
-                    GestureDetector(
-                      onTap: () => Navigator.push(context,
-                          MaterialPageRoute(
-                              builder: (_) => const RegisterScreen())),
-                      child: const Text(
-                        'Daftar Sekarang',
-                        style: TextStyle(
-                          color: Color(0xFF2D6A4F),
-                          fontWeight: FontWeight.w600,
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF2F765E),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.storefront_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    const Text(
+                      'Selamat\nDatang',
+                      style: TextStyle(
+                        fontSize: 38,
+                        height: 1.0,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF232323),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Masuk ke akun Anda untuk mulai belanja',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF6A6A6A),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    _buildLabel('Email'),
+                    const SizedBox(height: 6),
+                    TextFormField(
+                      controller: _emailCtrl,
+                      keyboardType: TextInputType.emailAddress,
+                      style: const TextStyle(fontSize: 14),
+                      decoration: _buildUnderlineField(
+                        hint: 'nama@email.com',
+                        prefix: const Icon(Icons.email_outlined, size: 18),
+                      ),
+                      validator: (v) => v!.isEmpty ? 'Email tidak boleh kosong' : null,
+                    ),
+                    const SizedBox(height: 18),
+                    _buildLabel('Password'),
+                    const SizedBox(height: 6),
+                    TextFormField(
+                      controller: _passCtrl,
+                      obscureText: _obscure,
+                      style: const TextStyle(fontSize: 14),
+                      decoration: _buildUnderlineField(
+                        hint: '••••••••',
+                        prefix: const Icon(Icons.lock_outline, size: 18),
+                        suffix: IconButton(
+                          icon: Icon(
+                            _obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                            size: 18,
+                            color: const Color(0xFF8A8A8A),
+                          ),
+                          onPressed: () => setState(() => _obscure = !_obscure),
                         ),
+                      ),
+                      validator: (v) => v!.isEmpty ? 'Password tidak boleh kosong' : null,
+                    ),
+                    if (auth.errorMessage != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(
+                          auth.errorMessage!,
+                          style: const TextStyle(color: Color(0xFFB3261E), fontSize: 12),
+                        ),
+                      ),
+                    const SizedBox(height: 26),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFE9E9E9),
+                          foregroundColor: const Color(0xFF666666),
+                          minimumSize: const Size.fromHeight(40),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+                          elevation: 0,
+                        ),
+                        onPressed: auth.isLoading ? null : _login,
+                        child: auth.isLoading
+                            ? const SizedBox(
+                                height: 16,
+                                width: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Text(
+                                'Masuk',
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                              ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Center(
+                      child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          const Text(
+                            'Belum punya akun? ',
+                            style: TextStyle(fontSize: 12, color: Color(0xFF7A7A7A)),
+                          ),
+                          GestureDetector(
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                            ),
+                            child: const Text(
+                              'Daftar Sekarang',
+                              style: TextStyle(
+                                color: Color(0xFF2F765E),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
@@ -226,8 +221,32 @@ class _LoginScreenState extends State<LoginScreen> {
       text,
       style: const TextStyle(
         fontWeight: FontWeight.w600,
-        fontSize: 13,
-        color: Color(0xFF444444),
+        fontSize: 11,
+        color: Color(0xFF4A4A4A),
+      ),
+    );
+  }
+
+  InputDecoration _buildUnderlineField({
+    required String hint,
+    required Widget prefix,
+    Widget? suffix,
+  }) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: Color(0xFF9A9A9A), fontSize: 13),
+      prefixIcon: prefix,
+      suffixIcon: suffix,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(vertical: 10),
+      border: const UnderlineInputBorder(
+        borderSide: BorderSide(color: Color(0xFFB8B8B8), width: 1),
+      ),
+      enabledBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(color: Color(0xFFB8B8B8), width: 1),
+      ),
+      focusedBorder: const UnderlineInputBorder(
+        borderSide: BorderSide(color: Color(0xFF2F765E), width: 1.2),
       ),
     );
   }
